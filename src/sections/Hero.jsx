@@ -124,7 +124,7 @@ export default function Hero() {
             >
               <FiDownload /> {t('hero.downloadCv')}
             </a>
-            
+
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-transparent px-6 py-3 text-sm font-semibold text-slate-700 dark:text-foreground hover:border-purple-200 hover:text-primary dark:hover:border-[oklch(0.65_0.25_295)] dark:hover:text-[oklch(0.78_0.18_295)] shadow-sm dark:shadow-none transition"
@@ -160,11 +160,7 @@ export default function Hero() {
           <div className="absolute inset-0 rounded-full border border-slate-200 dark:border-white/10 animate-spin-slow" />
           <div className="absolute inset-6 rounded-full border border-purple-200 dark:border-[oklch(0.65_0.25_295/0.4)] animate-spin-slower" />
 
-          {/* Neon border ring — decorative only, both modes */}
-          <div className="absolute inset-0 rounded-full neon-border glow-purple pointer-events-none z-10" />
-
-          {/* Profile image */}
-          <div className="absolute inset-0 overflow-hidden rounded-full shadow-[0_0_30px_oklch(0.65_0.25_295/0.45),0_0_60px_oklch(0.65_0.25_295/0.2)]">
+          <div className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-purple-300/60 dark:ring-[oklch(0.65_0.25_295/0.6)] shadow-2xl shadow-purple-300/40 dark:shadow-[0_0_30px_oklch(0.65_0.25_295/0.55),0_0_60px_oklch(0.65_0.25_295/0.25)]">
             <img
               src={portrait}
               alt="Leng Chantha portrait"
