@@ -156,15 +156,15 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.2 }}
           className="relative mx-auto aspect-square w-full max-w-md"
         >
-          <div className="absolute inset-6 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] dark:from-[oklch(0.65_0.25_295)] dark:to-[oklch(0.62_0.22_260)] blur-3xl opacity-30 dark:opacity-50 animate-pulse-glow" />
-          <div className="absolute inset-0 rounded-full border border-slate-200 dark:border-white/10 animate-spin-slow" />
-          <div className="absolute inset-6 rounded-full border border-purple-200 dark:border-[oklch(0.65_0.25_295/0.4)] animate-spin-slower" />
+          <div className="absolute inset-6  bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] dark:from-[oklch(0.65_0.25_295)] dark:to-[oklch(0.62_0.22_260)] blur-3xl opacity-30 dark:opacity-50 animate-pulse-glow" />
+          <div className="absolute inset-0  border border-slate-200 dark:border-white/10 animate-spin-slow" />
+          <div className="absolute inset-6  border border-purple-200 dark:border-[oklch(0.65_0.25_295/0.4)] animate-spin-slower" />
 
-          <div className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-purple-300/60 dark:ring-[oklch(0.65_0.25_295/0.6)] shadow-2xl shadow-purple-300/40 dark:shadow-[0_0_30px_oklch(0.65_0.25_295/0.55),0_0_60px_oklch(0.65_0.25_295/0.25)]">
+          <div className="inset-0 absolute overflow-hidden rounded-full ring-1 ring-purple-300/60 dark:ring-[oklch(0.65_0.25_295/0.6)] shadow-2xl shadow-purple-300/40 dark:shadow-[0_0_30px_oklch(0.65_0.25_295/0.55),0_0_60px_oklch(0.65_0.25_295/0.25)]">
             <img
               src={portrait}
               alt="Leng Chantha portrait"
-              className="h-full w-full object-cover"
+              className="w-full object-cover"
             />
           </div>
 
