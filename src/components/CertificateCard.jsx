@@ -1,51 +1,12 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiAward, FiCalendar, FiDownload, FiLoader } from "react-icons/fi";
+import { FiAward, FiCalendar, FiDownload } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 
 export default function CertificateCard({ title, issuer, date, image, description, onView }) {
   const { t } = useTranslation();
-  const [isDownloading, setIsDownloading] = useState(false);
 
-  const handleDownload = async () => {
-    if (!image || isDownloading) return;
-    setIsDownloading(true);
-    try {
-      // Append cache-buster so Vercel CDN doesn't serve a cached no-CORS response
-      const url = image.startsWith("http") ? image : `${window.location.origin}${image}`;
-      const response = await fetch(url, {
-        cache: "no-store",
-        mode: "cors",
-      });
-
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      const blob = await response.blob();
-      const objectUrl = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = objectUrl;
-      // Normalize "jpeg" → "jpg" for cleaner filename
-      const mimeExt = blob.type.split("/")[1] || "jpg";
-      const ext = mimeExt === "jpeg" ? "jpg" : mimeExt;
-      a.download = `${title}.${ext}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.URL.revokeObjectURL(objectUrl);
-    } catch (err) {
-      console.warn("Fetch download failed, using anchor fallback:", err);
-      // Fallback: direct anchor download (works for same-origin)
-      const a = document.createElement("a");
-      a.href = image;
-      a.download = `${title}.jpg`;
-      a.target = "_blank";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } finally {
-      setIsDownloading(false);
-    }
-  };
+  // Derive a clean filename: e.g. "cert-cpp-oop.jpg" from "/certificates/cert-cpp-oop.jpg"
+  const filename = image ? image.split("/").pop() : `${title}.jpg`;
 
   return (
     <motion.article
@@ -101,25 +62,23 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
         </p>
 
         <div className="pt-4 mt-auto border-t border-slate-200 dark:border-white/10">
-          <motion.button
-            onClick={handleDownload}
-            disabled={isDownloading || !image}
-            whileHover={{ scale: isDownloading ? 1 : 1.02 }}
-            whileTap={{ scale: isDownloading ? 1 : 0.98 }}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-white dark:bg-white/5 hover:bg-purple-50 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-foreground transition-colors hover:border-purple-200 hover:text-primary dark:hover:border-[oklch(0.65_0.25_295)] dark:hover:text-[oklch(0.78_0.18_295)] outline-none focus-visible:ring-2 focus-visible:ring-black/10 dark:focus-visible:ring-white/20 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isDownloading ? (
-              <>
-                <FiLoader size={16} className="animate-spin" />
-                Downloading...
-              </>
-            ) : (
-              <>
-                {t('common.downloadCertificate')}
-                <FiDownload size={16} />
-              </>
-            )}
-          </motion.button>
+          {image ? (
+            <motion.a
+              href={image}
+              download={filename}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-white dark:bg-white/5 hover:bg-purple-50 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-foreground transition-colors hover:border-purple-200 hover:text-primary dark:hover:border-[oklch(0.65_0.25_295)] dark:hover:text-[oklch(0.78_0.18_295)] outline-none focus-visible:ring-2 focus-visible:ring-black/10 dark:focus-visible:ring-white/20"
+            >
+              {t('common.downloadCertificate')}
+              <FiDownload size={16} />
+            </motion.a>
+          ) : (
+            <span className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-100 dark:bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-400 dark:text-muted-foreground opacity-60 cursor-not-allowed">
+              {t('common.downloadCertificate')}
+              <FiDownload size={16} />
+            </span>
+          )}
         </div>
       </div>
     </motion.article>
