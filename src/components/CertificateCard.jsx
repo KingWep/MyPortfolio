@@ -92,7 +92,7 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
         />
       </div>
 
-      <div className="flex flex-col flex-grow p-6 space-y-4">
+      <div className="relative z-10 flex flex-col flex-grow p-6 space-y-4">
         <div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-foreground group-hover:text-primary dark:group-hover:text-gradient transition duration-300">
             {title}
