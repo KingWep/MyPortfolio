@@ -11,20 +11,37 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
     if (!image || isDownloading) return;
     setIsDownloading(true);
     try {
-      const response = await fetch(image);
+      // Append cache-buster so Vercel CDN doesn't serve a cached no-CORS response
+      const url = image.startsWith("http") ? image : `${window.location.origin}${image}`;
+      const response = await fetch(url, {
+        cache: "no-store",
+        mode: "cors",
+      });
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
+      const objectUrl = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      // Detect extension from blob type or fallback to .jpg
-      const ext = blob.type.split("/")[1] || "jpg";
+      a.href = objectUrl;
+      // Normalize "jpeg" → "jpg" for cleaner filename
+      const mimeExt = blob.type.split("/")[1] || "jpg";
+      const ext = mimeExt === "jpeg" ? "jpg" : mimeExt;
       a.download = `${title}.${ext}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      window.URL.revokeObjectURL(url);
+      window.URL.revokeObjectURL(objectUrl);
     } catch (err) {
-      console.error("Download failed:", err);
+      console.warn("Fetch download failed, using anchor fallback:", err);
+      // Fallback: direct anchor download (works for same-origin)
+      const a = document.createElement("a");
+      a.href = image;
+      a.download = `${title}.jpg`;
+      a.target = "_blank";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     } finally {
       setIsDownloading(false);
     }
