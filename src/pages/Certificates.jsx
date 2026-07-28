@@ -9,35 +9,35 @@ const certificatesData = [
     title: "Internship in Frontend Development",
     issuer: "KRU IT Solution & ETEC Center",
     date: "April 30, 2026",
-    image: "/certificates/Internship Etec.JPG",
+    image: "/certificates/cert-internship.jpg",
     description: "Successfully completed an internship in Frontend Development at KRU IT Solution, demonstrating dedication, teamwork, and commitment to professional growth."
   },
   {
     title: "Basic & Advance C++ / OOP / Algorithm",
     issuer: "ETEC Center",
     date: "March 15, 2025",
-    image: "/certificates/Bacic,Advance C++,OOP.JPG",
+    image: "/certificates/cert-cpp-oop.jpg",
     description: "Successfully completed all requirements for completion of the Computer Training Courses in Basic /Advance C++ /OOP /Algorithm &Project Courses."
   },
   {
     title: "Basic & Advance PHP / Ajax / Laravel",
     issuer: "ETEC Center",
     date: "January 15, 2026",
-    image: "/certificates/BasicAdvance PHP,Ajax,Laravel.JPG",
+    image: "/certificates/cert-php-laravel.jpg",
     description: "Successfully completed all requirements for completion of the Computer Training Courses in Basic /Advance PHP /Ajax /Laravel &Project Courses."
   },
   {
     title: "Basic Computer / Network & Installation",
     issuer: "ETEC Center",
     date: "March 15, 2025",
-    image: "/certificates/Computer, Network.JPG",
+    image: "/certificates/cert-computer-network.jpg",
     description: "Successfully completed all requirements for completion of the Computer Training Courses in Basic Computer /Network &Installation."
   },
   {
     title: "HTML, CSS, Bootstrap, JavaScript, ReactJs",
     issuer: "ETEC Center",
     date: "October 15, 2025",
-    image: "/certificates/HTML, CSS, React.JPG",
+    image: "/certificates/cert-html-react.jpg",
     description: "Successfully completed all requirements for completion of the Computer Training Courses in HTML ,CSS ,Bootstrap ,JavaScript ,ReactJs &Project Courses."
   }
 ];
