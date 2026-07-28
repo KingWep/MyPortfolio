@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/certificates/(.*)",
+      "source": "/certificates/:path*",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
@@ -9,7 +9,7 @@
       ]
     },
     {
-      "source": "/CV/(.*)",
+      "source": "/CV/:path*",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },

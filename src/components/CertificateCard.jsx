@@ -7,29 +7,55 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
   const { t } = useTranslation();
   const [isDownloading, setIsDownloading] = useState(false);
 
-  const handleDownload = async () => {
+  const handleDownload = () => {
     if (!image || isDownloading) return;
     setIsDownloading(true);
-    try {
-      const response = await fetch(image);
-      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
-      const blob = await response.blob();
-      // blob: URL forces the browser to download instead of navigate/preview
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = image.split("/").pop() || `${title}.jpg`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(blobUrl);
-    } catch (err) {
-      console.warn("Download error:", err);
-      // Last resort fallback — opens image in new tab
+
+    const filename = image.split("/").pop() || `${title}.jpg`;
+
+    // Load image via <img> element (always works for same-origin, no CORS required)
+    const img = new Image();
+
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      canvas.width = this.naturalWidth;
+      canvas.height = this.naturalHeight;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(this, 0, 0);
+
+      // Convert canvas to blob and trigger real download
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            // Canvas failed — open in new tab as last resort
+            window.open(image, "_blank");
+            setIsDownloading(false);
+            return;
+          }
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 200);
+          setIsDownloading(false);
+        },
+        "image/jpeg",
+        0.92
+      );
+    };
+
+    img.onerror = () => {
+      // Image failed to load — open in new tab as last resort
       window.open(image, "_blank");
-    } finally {
       setIsDownloading(false);
-    }
+    };
+
+    // Start loading — same-origin, no crossOrigin needed
+    img.src = image;
   };
 
   return (
@@ -41,7 +67,7 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
       whileHover={{ y: -8 }}
       className="group relative flex flex-col overflow-hidden rounded-[24px] bg-white dark:bg-transparent border border-slate-200 dark:border-transparent shadow-xl shadow-slate-200/40 dark:shadow-none dark:glass-strong dark:neon-border h-full transition-all duration-300"
     >
-      {/* Image — display only, not clickable */}
+      {/* Image — display only */}
       <div className="relative aspect-[4/3] overflow-hidden bg-slate-50 dark:bg-gradient-to-br dark:from-white/5 dark:to-white/10 p-4 flex items-center justify-center border-b border-slate-100 dark:border-transparent">
         {image ? (
           <motion.img
@@ -100,7 +126,7 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
               </>
             ) : (
               <>
-                {t('common.downloadCertificate')}
+                {t("common.downloadCertificate")}
                 <FiDownload size={16} />
               </>
             )}
