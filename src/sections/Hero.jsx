@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   FiDownload,
   FiArrowRight,
@@ -74,8 +75,10 @@ const orbitIcons = [
 ];
 
 export default function Hero() {
+  const { t } = useTranslation();
+
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-28 pb-16">
+    <section id="home" className="relative min-h-screen flex items-center pt-28 pb-16 bg-white dark:bg-transparent">
       <div className="absolute inset-0 grid-bg -z-10" />
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:grid-cols-2">
@@ -87,19 +90,18 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
           className="space-y-6"
         >
-          <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium text-muted-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full glass-light dark:glass px-4 py-1.5 text-xs font-medium text-slate-600 dark:text-muted-foreground">
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
-            Available for new projects
+            {t('hero.available')}
           </span>
 
           <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Providing the best <br />
-            <span className="text-gradient">project experience</span>
+            {t('hero.greeting')} <br />
+            <span className="text-gradient">Leng Chantha</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
-            I&apos;m Leng Chantha, a passionate Fullstack Developer focused on creating modern, responsive,
-            and animated web applications.
+          <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground max-w-xl">
+            {t('hero.role')} focusing on creating modern, responsive, and animated web applications.
           </p>
 
           <div className="text-lg sm:text-xl font-mono">
@@ -109,39 +111,40 @@ export default function Hero() {
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[oklch(0.65_0.25_295)] to-[oklch(0.62_0.22_260)] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_30px_oklch(0.65_0.25_295/0.5)] hover:shadow-[0_0_45px_oklch(0.65_0.25_295/0.85)] transition"
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] dark:from-[oklch(0.65_0.25_295)] dark:to-[oklch(0.62_0.22_260)] px-6 py-3 text-sm font-semibold text-white shadow-lg hover:shadow-xl dark:shadow-[0_0_30px_oklch(0.65_0.25_295/0.5)] dark:hover:shadow-[0_0_45px_oklch(0.65_0.25_295/0.85)] transition"
             >
-              View Projects
+              {t('nav.work')}
               <FiArrowRight className="transition group-hover:translate-x-1" />
             </a>
 
             <a
-              href="#about"
-              className="inline-flex items-center gap-2 rounded-xl glass-strong px-6 py-3 text-sm font-semibold text-foreground hover:bg-white/10 transition"
+              href="/CV/Leng_Chantha-Intern.pdf"
+              download="Leng_Chantha-Intern.pdf"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-transparent bg-white dark:bg-transparent dark:glass-strong px-4 py-3 text-xs sm:text-sm font-semibold text-slate-700 dark:text-foreground hover:bg-slate-50 dark:hover:bg-white/10 shadow-sm dark:shadow-none transition"
             >
-              <FiDownload /> About Me
+              <FiDownload /> {t('hero.downloadCv')}
             </a>
-
+            
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-foreground hover:border-[oklch(0.65_0.25_295)] hover:text-[oklch(0.78_0.18_295)] transition"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-transparent px-6 py-3 text-sm font-semibold text-slate-700 dark:text-foreground hover:border-purple-200 hover:text-primary dark:hover:border-[oklch(0.65_0.25_295)] dark:hover:text-[oklch(0.78_0.18_295)] shadow-sm dark:shadow-none transition"
             >
-              <FiMail /> Contact Me
+              <FiMail /> {t('nav.contact')}
             </a>
           </div>
 
-          <div className="flex items-center gap-8 pt-6 text-sm text-muted-foreground">
+          <div className="flex items-center gap-8 pt-6 text-sm text-slate-600 dark:text-muted-foreground">
             <div>
-              <span className="block text-2xl font-bold text-foreground">2+</span>
-              Years coding
+              <span className="block text-2xl font-bold text-slate-900 dark:text-foreground">2+</span>
+              {t('hero.yearsCoding')}
             </div>
             <div>
-              <span className="block text-2xl font-bold text-foreground">6+</span>
-              Projects built
+              <span className="block text-2xl font-bold text-slate-900 dark:text-foreground">6+</span>
+              {t('hero.projectsBuilt')}
             </div>
             <div>
-              <span className="block text-2xl font-bold text-foreground">10+</span>
-              Technologies
+              <span className="block text-2xl font-bold text-slate-900 dark:text-foreground">10+</span>
+              {t('hero.technologies')}
             </div>
           </div>
         </motion.div>
@@ -153,11 +156,11 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.2 }}
           className="relative mx-auto aspect-square w-full max-w-md"
         >
-          <div className="absolute inset-6 rounded-full bg-gradient-to-br from-[oklch(0.65_0.25_295)] to-[oklch(0.62_0.22_260)] blur-3xl opacity-50 animate-pulse-glow" />
-          <div className="absolute inset-0 rounded-full border border-white/10 animate-spin-slow" />
-          <div className="absolute inset-6 rounded-full border border-[oklch(0.65_0.25_295/0.4)] animate-spin-slower" />
+          <div className="absolute inset-6 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] dark:from-[oklch(0.65_0.25_295)] dark:to-[oklch(0.62_0.22_260)] blur-3xl opacity-30 dark:opacity-50 animate-pulse-glow" />
+          <div className="absolute inset-0 rounded-full border border-slate-200 dark:border-white/10 animate-spin-slow" />
+          <div className="absolute inset-6 rounded-full border border-purple-200 dark:border-[oklch(0.65_0.25_295/0.4)] animate-spin-slower" />
 
-          <div className="absolute inset-0 overflow-hidden rounded-full neon-border glow-purple">
+          <div className="absolute inset-0 overflow-hidden rounded-full shadow-2xl shadow-purple-200/50 dark:shadow-none dark:neon-border dark:glow-purple bg-white dark:bg-transparent">
             <img
               src={portrait}
               alt="Leng Chantha portrait"
@@ -180,7 +183,7 @@ export default function Hero() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl glass-strong shadow-[0_0_20px_oklch(0.65_0.25_295/0.4)]"
+                className="absolute grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl bg-white/80 dark:bg-transparent dark:glass-strong shadow-lg shadow-slate-200/50 dark:shadow-[0_0_20px_oklch(0.65_0.25_295/0.4)] border border-white/60 dark:border-transparent backdrop-blur-xl"
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
                 <o.Icon size={22} style={{ color: o.color }} />

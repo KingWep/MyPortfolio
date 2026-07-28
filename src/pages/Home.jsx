@@ -1,16 +1,16 @@
 import Hero from "../sections/Hero";
 import About from "./About";
-import Skills from "./Skills";
-import Projects from "./Projects";
+import Work from "./Work";
 import Contact from "./Contact";
+import SEO from "../components/SEO";
 
 export default function Home() {
   return (
     <>
+      <SEO title="Home" />
       <Hero />
       <About />
-      <Skills />
-      <Projects />
+      <Work />
       <Contact />
     </>
   );

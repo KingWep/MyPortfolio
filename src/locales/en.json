@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "work": "Work",
+    "experience": "Experience",
+    "certificates": "Certificates",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "letstalk": "Let's Talk"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "role": "Frontend Developer",
+    "downloadCv": "Download CV",
+    "available": "Available for new projects",
+    "yearsCoding": "Years coding",
+    "projectsBuilt": "Projects built",
+    "technologies": "Technologies"
+  },
+  "about": {
+    "title": "A bit about",
+    "titleHighlight": "who I am",
+    "bio1": "Hello, I'm Leng Chantha, a software development student passionate about frontend and backend technologies. I enjoy building modern UI/UX websites, responsive applications, and interactive web experiences using React JS and Laravel.",
+    "bio2": "I love turning complex problems into simple, beautiful and intuitive interfaces — and I'm always learning something new to push the limits of what the web can do.",
+    "name": "Name:",
+    "nameValue": "Leng Chantha",
+    "role": "Role:",
+    "roleValue": "Internship Developer",
+    "location": "Location:",
+    "locationValue": "Cambodia",
+    "status": "Status:",
+    "statusValue": "Available",
+    "items": {
+      "cleanCode": { "title": "Clean Code", "desc": "Maintainable, scalable, well-structured codebases." },
+      "fullstack": { "title": "Fullstack", "desc": "Frontend with React, backend with Laravel & PHP." },
+      "performance": { "title": "Performance", "desc": "Optimized, responsive, fast user experiences." },
+      "passion": { "title": "Passion", "desc": "Driven by curiosity and great UI/UX craft." }
+    }
+  },
+  "experience": {
+    "title": "Professional",
+    "titleHighlight": "Experience",
+    "subtitle": "My professional journey and hands-on industry experience.",
+    "internship": "Internship"
+  },
+  "certificates": {
+    "title": "My",
+    "titleHighlight": "Certificates",
+    "subtitle": "Professional certifications and achievements that validate my skills and knowledge."
+  },
+  "skills": {
+    "title": "Tools I",
+    "titleHighlight": "build with",
+    "groups": {
+      "Languages": "Languages",
+      "Frontend": "Frontend",
+      "BackendDB": "Backend & DB"
+    }
+  },
+  "projects": {
+    "title": "Featured",
+    "titleHighlight": "work"
+  },
+  "contact": {
+    "title": "Let's",
+    "titleHighlight": "build something",
+    "subtitle": "Have a project in mind? Drop me a message.",
+    "findMe": "Find me on",
+    "labels": {
+      "Email": "Email",
+      "Phone": "Phone",
+      "Location": "Location",
+      "Name": "Name",
+      "Subject": "Subject",
+      "Message": "Message"
+    },
+    "placeholders": {
+      "name": "Your name",
+      "email": "you@email.com",
+      "subject": "Project inquiry",
+      "message": "Tell me about your project..."
+    }
+  },
+  "common": {
+    "search": "Search projects...",
+    "all": "All",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "sent": "Message sent ✓",
+    "downloadCertificate": "Download Certificate"
+  }
+}

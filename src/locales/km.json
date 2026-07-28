@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "home": "ទំព័រដើម",
+    "about": "អំពីខ្ញុំ",
+    "work": "ការងារ",
+    "experience": "បទពិសោធន៍",
+    "certificates": "វិញ្ញាបនបត្រ",
+    "skills": "ជំនាញ",
+    "projects": "គម្រោង",
+    "contact": "ទំនាក់ទំនង",
+    "letstalk": "ជជែកគ្នា"
+  },
+  "hero": {
+    "greeting": "សួស្តី ខ្ញុំគឺ",
+    "role": "អ្នកអភិវឌ្ឍន៍ Frontend",
+    "downloadCv": "ទាញយក CV",
+    "available": "មានសម្រាប់ការងារថ្មី",
+    "yearsCoding": "ឆ្នាំនៃការសរសេរកូដ",
+    "projectsBuilt": "គម្រោងបានបញ្ចប់",
+    "technologies": "បច្ចេកវិទ្យា"
+  },
+  "about": {
+    "title": "ព័ត៌មាន",
+    "titleHighlight": "អំពីខ្ញុំ",
+    "bio1": "សួស្តី ខ្ញុំគឺ ឡេង ចន្ថា ជានិស្សិតផ្នែកអភិវឌ្ឍន៍កម្មវិធីដែលមានចំណង់ចំណូលចិត្តលើបច្ចេកវិទ្យា frontend និង backend។ ខ្ញុំចូលចិត្តបង្កើតគេហទំព័រដែលមាន UI/UX ទំនើប និងកម្មវិធីដែលប្រើប្រាស់ React JS និង Laravel។",
+    "bio2": "ខ្ញុំចូលចិត្តដោះស្រាយបញ្ហាស្មុគស្មាញឱ្យទៅជាចំណុចប្រទាក់សាមញ្ញ ស្រស់ស្អាត និងងាយស្រួលប្រើ ហើយខ្ញុំតែងតែរៀនអ្វីថ្មីៗជានិច្ច។",
+    "name": "ឈ្មោះ:",
+    "nameValue": "ឡេង ចន្ថា",
+    "role": "តួនាទី:",
+    "roleValue": "Internship Developer",
+    "location": "ទីតាំង:",
+    "locationValue": "កម្ពុជា",
+    "status": "ស្ថានភាព:",
+    "statusValue": "ទំនេរ",
+    "items": {
+      "cleanCode": { "title": "Clean Code", "desc": "កូដដែលងាយស្រួលថែទាំ និងមានរចនាសម្ព័ន្ធល្អ។" },
+      "fullstack": { "title": "Fullstack", "desc": "Frontend ជាមួយ React, backend ជាមួយ Laravel & PHP។" },
+      "performance": { "title": "Performance", "desc": "ល្បឿនលឿន និងដំណើរការបានល្អ។" },
+      "passion": { "title": "Passion", "desc": "ជំរុញដោយការចង់ដឹងចង់ឃើញ និងការរចនា UI/UX។" }
+    }
+  },
+  "experience": {
+    "title": "បទពិសោធន៍",
+    "titleHighlight": "ការងារ",
+    "subtitle": "ការធ្វើដំណើរប្រកបដោយវិជ្ជាជីវៈ និងបទពិសោធន៍ឧស្សាហកម្មផ្ទាល់របស់ខ្ញុំ។",
+    "internship": "កម្មសិក្សា"
+  },
+  "certificates": {
+    "title": "វិញ្ញាបនបត្រ",
+    "titleHighlight": "របស់ខ្ញុំ",
+    "subtitle": "វិញ្ញាបនប័ត្រវិជ្ជាជីវៈ និងសមិទ្ធិផលដែលបញ្ជាក់ពីជំនាញ និងចំណេះដឹងរបស់ខ្ញុំ។"
+  },
+  "skills": {
+    "title": "ឧបករណ៍",
+    "titleHighlight": "ដែលខ្ញុំប្រើ",
+    "groups": {
+      "Languages": "ភាសា",
+      "Frontend": "Frontend",
+      "BackendDB": "Backend និង Database"
+    }
+  },
+  "projects": {
+    "title": "គម្រោង",
+    "titleHighlight": "លេចធ្លោ"
+  },
+  "contact": {
+    "title": "តោះ",
+    "titleHighlight": "ចាប់ផ្តើមគម្រោង",
+    "subtitle": "មានគម្រោងក្នុងចិត្តមែនទេ? ផ្ញើសារមកខ្ញុំ។",
+    "findMe": "ស្វែងរកខ្ញុំតាមរយៈ",
+    "labels": {
+      "Email": "អ៊ីមែល",
+      "Phone": "ទូរស័ព្ទ",
+      "Location": "ទីតាំង",
+      "Name": "ឈ្មោះ",
+      "Subject": "ប្រធានបទ",
+      "Message": "សារ"
+    },
+    "placeholders": {
+      "name": "ឈ្មោះ​របស់​អ្នក",
+      "email": "you@email.com",
+      "subject": "សាកសួរអំពីគម្រោង",
+      "message": "ប្រាប់ខ្ញុំអំពីគម្រោងរបស់អ្នក..."
+    }
+  },
+  "common": {
+    "search": "ស្វែងរកគម្រោង...",
+    "all": "ទាំងអស់",
+    "send": "ផ្ញើសារ",
+    "sending": "កំពុងផ្ញើ...",
+    "sent": "សារបានផ្ញើ ✓",
+    "downloadCertificate": "ទាញយកវិញ្ញាបនបត្រ"
+  }
+}

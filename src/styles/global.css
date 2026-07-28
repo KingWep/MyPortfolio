@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400;1,14..32,500&family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap");
 @import "tailwindcss";
 
 @source "../src";
@@ -37,14 +37,62 @@
   --color-neon-cyan: var(--neon-cyan);
   --color-glass: var(--glass);
 
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", "Kantumruy Pro", system-ui, sans-serif;
+  --font-display: "Inter", "Kantumruy Pro", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-khmer: "Kantumruy Pro", sans-serif;
 }
 
 :root {
   --radius: 0.875rem;
   --nav-offset: 6.5rem;
 
+  /* Light Theme */
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+
+  --card: rgba(255, 255, 255, 0.75);
+  --card-foreground: #0F172A;
+  --popover: rgba(255, 255, 255, 0.75);
+  --popover-foreground: #0F172A;
+
+  --primary: #7C3AED;
+  --secondary: #FFFFFF;
+
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+
+  --accent: #F3E8FF;
+  --accent-foreground: #7C3AED;
+
+  --destructive: oklch(0.6 0.24 25);
+
+  --border: oklch(0 0 0 / 8%);
+  --input: oklch(0 0 0 / 8%);
+  --ring: oklch(0.55 0.22 260);
+
+  --neon-purple: oklch(0.55 0.22 260);
+  --neon-blue: oklch(0.65 0.15 230);
+  --neon-cyan: oklch(0.7 0.12 210);
+  --glass: oklch(1 0 0 / 70%);
+
+  --gradient-hero:
+    radial-gradient(ellipse at 20% -10%, oklch(0.55 0.22 260 / 0.12), transparent 50%),
+    radial-gradient(ellipse at 80% 60%, oklch(0.65 0.15 230 / 0.08), transparent 50%);
+
+  --gradient-text: linear-gradient(135deg, oklch(0.55 0.22 260), oklch(0.65 0.15 230));
+  --gradient-border: linear-gradient(135deg, oklch(0.55 0.22 260), oklch(0.65 0.15 230));
+
+  --shadow-neon-purple:
+    0 0 30px oklch(0.55 0.22 260 / 0.15),
+    0 0 60px oklch(0.55 0.22 260 / 0.05);
+
+  --shadow-neon-blue:
+    0 0 30px oklch(0.65 0.15 230 / 0.15),
+    0 0 60px oklch(0.65 0.15 230 / 0.05);
+}
+
+.dark {
   /* Cyberpunk Theme */
   --background: oklch(0.13 0.05 290);
   --foreground: oklch(0.98 0.01 280);
@@ -103,12 +151,38 @@
   }
 
   body {
-    background-color: #05010d;
+    background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-display);
+    font-family: "Inter", "Kantumruy Pro", system-ui, sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
     background-image: var(--gradient-hero);
     background-attachment: fixed;
+  }
+
+  /* ── Khmer Unicode block (U+1780–U+17FF + U+19E0–U+19FF) ───────────────
+     Automatically applied whenever Kantumruy Pro renders Khmer glyphs.
+     Increased line-height prevents vowel-sign clipping.
+  ── */
+  :lang(km),
+  [lang="km"],
+  [lang^="km-"] {
+    font-family: "Kantumruy Pro", "Inter", sans-serif;
+    line-height: 1.85;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Mixed content: apply Khmer line-height to any element containing
+     Khmer Unicode characters via CSS unicode-range fallback trick */
+  @supports (font-variant-numeric: tabular-nums) {
+    :root {
+      --lh-khmer: 1.85;
+      --lh-latin: 1.6;
+    }
   }
 
   #root {
@@ -121,52 +195,57 @@
   }
 }
 
-@layer utilities {
-  .glass {
+
+  @utility glass {
     background: var(--glass);
     backdrop-filter: blur(16px) saturate(180%);
     border: 1px solid oklch(1 0 0 / 10%);
   }
 
-  .glass-strong {
+  @utility glass-strong {
     background: oklch(0.18 0.06 285 / 0.6);
     backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid oklch(1 0 0 / 12%);
   }
 
-  .text-gradient {
+  @utility glass-light {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  @utility text-gradient {
     background: var(--gradient-text);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
 
-  .neon-border {
+  @utility neon-border {
     position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--gradient-border);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
   }
 
-  .neon-border::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--gradient-border);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-
-  .glow-purple {
+  @utility glow-purple {
     box-shadow: var(--shadow-neon-purple);
   }
 
-  .glow-blue {
+  @utility glow-blue {
     box-shadow: var(--shadow-neon-blue);
   }
 
-  .grid-bg {
+  @utility grid-bg {
     background-image:
       linear-gradient(oklch(0.65 0.25 295 / 0.08) 1px, transparent 1px),
       linear-gradient(90deg, oklch(0.65 0.25 295 / 0.08) 1px, transparent 1px);
@@ -202,5 +281,4 @@
 
   .animate-pulse-glow {
     animation: pulse-glow 4s ease-in-out infinite;
-  }
-}
+  }
