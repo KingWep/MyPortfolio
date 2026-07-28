@@ -1,12 +1,36 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiAward, FiCalendar, FiDownload } from "react-icons/fi";
+import { FiAward, FiCalendar, FiDownload, FiLoader } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 
 export default function CertificateCard({ title, issuer, date, image, description, onView }) {
   const { t } = useTranslation();
+  const [isDownloading, setIsDownloading] = useState(false);
 
-  // Derive a clean filename: e.g. "cert-cpp-oop.jpg" from "/certificates/cert-cpp-oop.jpg"
-  const filename = image ? image.split("/").pop() : `${title}.jpg`;
+  const handleDownload = async () => {
+    if (!image || isDownloading) return;
+    setIsDownloading(true);
+    try {
+      const response = await fetch(image);
+      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+      const blob = await response.blob();
+      // blob: URL forces the browser to download instead of navigate/preview
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = image.split("/").pop() || `${title}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+      console.warn("Download error:", err);
+      // Last resort fallback — opens image in new tab
+      window.open(image, "_blank");
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   return (
     <motion.article
@@ -17,6 +41,7 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
       whileHover={{ y: -8 }}
       className="group relative flex flex-col overflow-hidden rounded-[24px] bg-white dark:bg-transparent border border-slate-200 dark:border-transparent shadow-xl shadow-slate-200/40 dark:shadow-none dark:glass-strong dark:neon-border h-full transition-all duration-300"
     >
+      {/* Image — display only, not clickable */}
       <div className="relative aspect-[4/3] overflow-hidden bg-slate-50 dark:bg-gradient-to-br dark:from-white/5 dark:to-white/10 p-4 flex items-center justify-center border-b border-slate-100 dark:border-transparent">
         {image ? (
           <motion.img
@@ -33,7 +58,6 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
             <span className="text-sm">No Image</span>
           </div>
         )}
-        
         <motion.div
           initial={{ opacity: 0 }}
           whileHover={{ opacity: 1 }}
@@ -62,23 +86,25 @@ export default function CertificateCard({ title, issuer, date, image, descriptio
         </p>
 
         <div className="pt-4 mt-auto border-t border-slate-200 dark:border-white/10">
-          {image ? (
-            <motion.a
-              href={image}
-              download={filename}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-white dark:bg-white/5 hover:bg-purple-50 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-foreground transition-colors hover:border-purple-200 hover:text-primary dark:hover:border-[oklch(0.65_0.25_295)] dark:hover:text-[oklch(0.78_0.18_295)] outline-none focus-visible:ring-2 focus-visible:ring-black/10 dark:focus-visible:ring-white/20"
-            >
-              {t('common.downloadCertificate')}
-              <FiDownload size={16} />
-            </motion.a>
-          ) : (
-            <span className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-100 dark:bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-400 dark:text-muted-foreground opacity-60 cursor-not-allowed">
-              {t('common.downloadCertificate')}
-              <FiDownload size={16} />
-            </span>
-          )}
+          <motion.button
+            onClick={handleDownload}
+            disabled={isDownloading || !image}
+            whileHover={{ scale: isDownloading ? 1 : 1.02 }}
+            whileTap={{ scale: isDownloading ? 1 : 0.98 }}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-white dark:bg-white/5 hover:bg-purple-50 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-foreground transition-colors hover:border-purple-200 hover:text-primary dark:hover:border-[oklch(0.65_0.25_295)] dark:hover:text-[oklch(0.78_0.18_295)] outline-none focus-visible:ring-2 focus-visible:ring-black/10 dark:focus-visible:ring-white/20 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isDownloading ? (
+              <>
+                <FiLoader size={16} className="animate-spin" />
+                Downloading...
+              </>
+            ) : (
+              <>
+                {t('common.downloadCertificate')}
+                <FiDownload size={16} />
+              </>
+            )}
+          </motion.button>
         </div>
       </div>
     </motion.article>
