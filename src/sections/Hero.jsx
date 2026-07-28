@@ -160,7 +160,7 @@ export default function Hero() {
           <div className="absolute inset-0 rounded-full border border-slate-200 dark:border-white/10 animate-spin-slow" />
           <div className="absolute inset-6 rounded-full border border-purple-200 dark:border-[oklch(0.65_0.25_295/0.4)] animate-spin-slower" />
 
-          <div className="absolute inset-0 overflow-hidden rounded-full shadow-2xl shadow-purple-200/50 dark:shadow-none dark:neon-border dark:glow-purple">
+          <div className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-purple-300/60 dark:ring-[oklch(0.65_0.25_295/0.6)] shadow-2xl shadow-purple-300/40 dark:shadow-[0_0_30px_oklch(0.65_0.25_295/0.55),0_0_60px_oklch(0.65_0.25_295/0.25)]">
             <img
               src={portrait}
               alt="Leng Chantha portrait"
